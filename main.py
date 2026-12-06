@@ -53,8 +53,11 @@ def main():
     if source_hash != dest_hash:
         print("error: output hash does not match source", file=sys.stderr)
         return 1
+    if os.path.getsize(source) != os.path.getsize(dest):
+        print("error: output size does not match source", file=sys.stderr)
+        return 1
     print("Golden Cloud Omelette — one egg, one legendary breakfast")
-    print("wrote %s (%s)" % (dest, dest_hash))
+    print("wrote %s (%d bytes, %s)" % (dest, os.path.getsize(dest), dest_hash))
     return 0
 
 
